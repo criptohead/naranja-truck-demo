@@ -1,0 +1,2 @@
+CREATE POLICY "Menu product images readable" ON storage.objects FOR SELECT TO anon, authenticated
+USING (bucket_id = 'product-images' AND EXISTS (SELECT 1 FROM public.products p WHERE p.image_url = storage.objects.name));
